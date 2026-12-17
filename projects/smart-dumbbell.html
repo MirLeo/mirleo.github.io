@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Smart Dumbbell Sensor Sleeve: mechanical tooling, silicone casting, BLE telemetry, and motion segmentation."
+    />
+    <title>Smart Dumbbell Sensor Sleeve — Saeed Mirazimi</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body class="case-study">
+    <header>
+      <h1>Saeed Mirazimi</h1>
+      <p>Lead Algorithms and Machine Learning Engineer</p>
+      <div class="links">
+        <a href="/">Personal Projects</a>
+        <a href="https://www.linkedin.com/in/mirazimisaeed">LinkedIn</a>
+        <span>mirazimisaeed [at] gmail.com</span>
+      </div>
+    </header>
+
+    <main>
+      <article class="case-study-article">
+        <a class="back-link" href="/">← Back to projects</a>
+
+        <div class="case-study-heading">
+          <p class="kicker">Hardware–software co-design · Edge IoT prototype</p>
+          <h2>
+            Smart Dumbbell Sensor Sleeve — Mechanical Tooling &amp; BLE
+            Telemetry Prototype
+          </h2>
+          <p class="case-study-summary">
+            Designed a stretch-fit silicone enclosure and multi-part 3D-printed
+            casting mold to retrofit standard gym dumbbells with a low-power
+            3-axis BLE accelerometer (INGICS iBS03RG), alongside a bench
+            telemetry-ingestion and motion-segmentation prototype.
+          </p>
+          <ul class="tech-tags" aria-label="Project technologies">
+            <li>CAD &amp; Mold Design</li>
+            <li>Silicone Casting (Ecoflex)</li>
+            <li>BLE / 3-Axis IMU</li>
+            <li>Hardware–Software Co-Design</li>
+            <li>Signal Processing</li>
+          </ul>
+        </div>
+
+        <section class="case-section" aria-labelledby="cad-title">
+          <div class="section-title">
+            <p class="section-number">01</p>
+            <div>
+              <h3 id="cad-title">CAD to physical tooling</h3>
+              <p>
+                A multi-part mold made the sleeve castable, demoldable, and
+                serviceable around a replaceable BLE beacon.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div class="model-panel">
+              <div class="model-toggle" aria-label="Select 3D model">
+                <button
+                  type="button"
+                  class="active"
+                  data-model="/media/smart-dumbbell/dumbbell-assembly.glb"
+                  aria-pressed="true"
+                >
+                  Assembly view
+                </button>
+                <button
+                  type="button"
+                  data-model="/media/smart-dumbbell/mold-exploded.glb"
+                  aria-pressed="false"
+                >
+                  Exploded mold
+                </button>
+              </div>
+              <model-viewer
+                id="cad-viewer"
+                src="/media/smart-dumbbell/dumbbell-assembly.glb"
+                poster="/media/smart-dumbbell/sleeve-demolded.webp"
+                alt="Interactive 3D model of the dumbbell sensor sleeve assembly"
+                camera-controls
+                auto-rotate
+                shadow-intensity="1"
+                exposure="1"
+                loading="lazy"
+              ></model-viewer>
+              <p class="media-note">
+                Drag to rotate · Scroll or pinch to zoom
+              </p>
+            </div>
+
+            <figure class="media-card hero-video">
+              <video autoplay loop muted playsinline controls preload="metadata">
+                <source
+                  src="/media/smart-dumbbell/mold-disassembly.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <figcaption>
+                3D-printed 7-part PLA casting mold: 2-piece vented cap, male
+                core with beacon pocket, and 4-piece zip-tied outer shell.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="fabrication-title">
+          <div class="section-title">
+            <p class="section-number">02</p>
+            <div>
+              <h3 id="fabrication-title">Fabrication process</h3>
+              <p>From sealed tooling to a resilient, demolded enclosure.</p>
+            </div>
+          </div>
+
+          <div class="process-grid">
+            <figure class="media-card">
+              <div class="process-media">
+                <video autoplay loop muted playsinline controls preload="metadata">
+                  <source
+                    src="/media/smart-dumbbell/silicone-pour.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <figcaption>
+                <strong>Tooling &amp; pouring.</strong> Four-piece zip-tied
+                outer shell with a two-piece vented cap for gravity-fed Ecoflex
+                casting.
+              </figcaption>
+            </figure>
+
+            <figure class="media-card">
+              <div class="process-media">
+                <img
+                  src="/media/smart-dumbbell/mold-cured-top.webp"
+                  alt="Cured silicone cast inside the red cylindrical mold"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong>Cured cast &amp; sensor cavity.</strong> Four pour and
+                vent risers surround the recessed square pocket for the BLE
+                beacon.
+              </figcaption>
+            </figure>
+
+            <figure class="media-card">
+              <div class="process-media">
+                <img
+                  src="/media/smart-dumbbell/sleeve-demolded.webp"
+                  alt="Translucent silicone sleeve beside the red mold tooling"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong>Demolded elastomer sleeve.</strong> The translucent
+                sleeve shown beside the male core and an outer shell segment.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="engineering-title">
+          <div class="section-title">
+            <p class="section-number">03</p>
+            <div>
+              <h3 id="engineering-title">Engineering decisions</h3>
+              <p>
+                Mechanical packaging and signal quality were designed as one
+                system.
+              </p>
+            </div>
+          </div>
+
+          <div class="engineering-grid">
+            <div class="notes-card">
+              <h4>Why silicone instead of rigid printing?</h4>
+              <dl>
+                <div>
+                  <dt>Impact survival</dt>
+                  <dd>
+                    Absorbs shock when cast-iron dumbbells are dropped onto gym
+                    floors.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Stretch-fit tolerance</dt>
+                  <dd>
+                    Accommodates dimensional variance across standard dumbbells
+                    without fasteners.
+                  </dd>
+                </div>
+                <div>
+                  <dt>RF transparency</dt>
+                  <dd>
+                    Protects the beacon from sweat and abrasion without
+                    attenuating its 2.4 GHz radio.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="notes-card">
+              <h4>Key engineering learnings</h4>
+              <ul class="learning-list">
+                <li>
+                  <strong>Mold sealing &amp; flashing:</strong> Multi-part FDM
+                  seams required clamping and taping to limit Ecoflex leakage
+                  and parting-line flash.
+                </li>
+                <li>
+                  <strong>Mechanical coupling:</strong> Silicone durometer
+                  balances impact damping against preserving acceleration peaks
+                  for rep detection.
+                </li>
+                <li>
+                  <strong>Power vs. sampling rate:</strong> A 10 Hz broadcast
+                  rate favored lightweight time-domain segmentation over
+                  high-rate models.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pipeline">
+            <h4>Sensing architecture</h4>
+            <svg
+              viewBox="0 0 920 180"
+              role="img"
+              aria-labelledby="pipeline-title pipeline-description"
+            >
+              <title id="pipeline-title">Smart dumbbell telemetry pipeline</title>
+              <desc id="pipeline-description">
+                Accelerometer samples move from the BLE beacon through a
+                scanner, decoding and filtering, and motion segmentation.
+              </desc>
+              <defs>
+                <marker
+                  id="arrow"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="7"
+                  refY="4"
+                  orient="auto"
+                >
+                  <path d="M0,0 L8,4 L0,8 Z"></path>
+                </marker>
+              </defs>
+              <g class="pipeline-arrows">
+                <line x1="210" y1="84" x2="245" y2="84"></line>
+                <line x1="440" y1="84" x2="475" y2="84"></line>
+                <line x1="670" y1="84" x2="705" y2="84"></line>
+              </g>
+              <g class="pipeline-node">
+                <rect x="10" y="28" width="200" height="112" rx="8"></rect>
+                <text x="110" y="65">INGICS iBS03RG</text>
+                <text class="subline" x="110" y="91">3-axis raw acceleration</text>
+                <text class="subline" x="110" y="111">10 Hz · 3 samples / packet</text>
+              </g>
+              <g class="pipeline-node">
+                <rect x="245" y="28" width="195" height="112" rx="8"></rect>
+                <text x="342" y="65">BLE scanner</text>
+                <text class="subline" x="342" y="91">Packet capture</text>
+                <text class="subline" x="342" y="111">RSSI filtering</text>
+              </g>
+              <g class="pipeline-node">
+                <rect x="475" y="28" width="195" height="112" rx="8"></rect>
+                <text x="572" y="65">Decode &amp; filter</text>
+                <text class="subline" x="572" y="91">Payload parsing</text>
+                <text class="subline" x="572" y="111">Noise smoothing</text>
+              </g>
+              <g class="pipeline-node">
+                <rect x="705" y="28" width="205" height="112" rx="8"></rect>
+                <text x="807" y="65">Motion segmentation</text>
+                <text class="subline" x="807" y="91">Rep detection</text>
+                <text class="subline" x="807" y="111">Set-cycle detection</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p>© Saeed Mirazimi</p>
+    </footer>
+
+    <script>
+      const viewer = document.getElementById("cad-viewer");
+      const modelButtons = document.querySelectorAll("[data-model]");
+
+      modelButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          viewer.src = button.dataset.model;
+          viewer.alt =
+            button.textContent.trim() === "Assembly view"
+              ? "Interactive 3D model of the dumbbell sensor sleeve assembly"
+              : "Interactive exploded 3D model of the seven-part casting mold";
+
+          modelButtons.forEach((item) => {
+            const selected = item === button;
+            item.classList.toggle("active", selected);
+            item.setAttribute("aria-pressed", selected);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
