@@ -294,6 +294,57 @@ model-viewer {
   object-fit: cover;
 }
 
+.installed-prototype {
+  margin-top: 40px;
+}
+
+.installed-prototype > h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.installed-prototype > p {
+  max-width: 720px;
+  margin-bottom: 18px;
+  color: #555;
+  font-size: 14px;
+}
+
+.prototype-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.prototype-gallery figure {
+  margin: 0;
+  border: 1px solid #ddd;
+  background: #fafafa;
+}
+
+.prototype-gallery .featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.prototype-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.prototype-gallery .featured img {
+  aspect-ratio: 4 / 3;
+}
+
+.prototype-gallery figcaption {
+  padding: 8px 10px;
+  color: #666;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .notes-card {
   padding: 24px;
 }
@@ -415,6 +466,15 @@ footer {
   .engineering-grid,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+
+  .prototype-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prototype-gallery .featured {
+    grid-column: span 2;
+    grid-row: auto;
   }
 
   model-viewer {
