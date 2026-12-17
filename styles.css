@@ -179,18 +179,7 @@ article p {
 }
 
 .section-title {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px;
   margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ddd;
-}
-
-.section-number {
-  margin: 1px 0 0;
-  color: #888;
-  font-size: 13px;
 }
 
 .section-title h3 {
@@ -223,7 +212,6 @@ article p {
   display: flex;
   gap: 8px;
   padding: 12px;
-  border-bottom: 1px solid #ddd;
 }
 
 .model-toggle button {
@@ -253,7 +241,6 @@ model-viewer {
 .media-note {
   margin: 0;
   padding: 9px 12px;
-  border-top: 1px solid #ddd;
   color: #777;
   font-size: 11px;
 }
@@ -279,15 +266,18 @@ model-viewer {
 
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 380px);
   gap: 16px;
 }
 
 .process-media {
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-bottom: 1px solid #ddd;
   background: #fff;
+}
+
+.case-study footer {
+  border-top: 0;
 }
 
 .process-media video {

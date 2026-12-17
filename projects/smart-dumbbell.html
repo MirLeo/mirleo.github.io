@@ -52,7 +52,6 @@
 
         <section class="case-section" aria-labelledby="cad-title">
           <div class="section-title">
-            <p class="section-number">01</p>
             <div>
               <h3 id="cad-title">CAD to physical tooling</h3>
               <p>
@@ -68,25 +67,25 @@
                 <button
                   type="button"
                   class="active"
-                  data-model="/media/smart-dumbbell/sleeve-exact.glb"
-                  data-alt="Interactive 3D model of the exact silicone sleeve geometry"
+                  data-model="/media/smart-dumbbell/mold-components.glb"
+                  data-alt="Interactive exploded 3D view of the five-component mold v3 SolidWorks assembly"
                   aria-pressed="true"
                 >
-                  Exact sleeve
+                  V3 exploded mold
                 </button>
                 <button
                   type="button"
-                  data-model="/media/smart-dumbbell/mold-components.glb"
-                  data-alt="Interactive exploded 3D view of the five-component mold v3 SolidWorks assembly"
+                  data-model="/media/smart-dumbbell/sleeve-exact.glb"
+                  data-alt="Interactive 3D model of the exact silicone sleeve geometry"
                   aria-pressed="false"
                 >
-                  V3 exploded mold
+                  Exact sleeve
                 </button>
               </div>
               <model-viewer
                 id="cad-viewer"
-                src="/media/smart-dumbbell/sleeve-exact.glb"
-                alt="Interactive 3D model of the exact silicone sleeve geometry"
+                src="/media/smart-dumbbell/mold-components.glb"
+                alt="Interactive exploded 3D view of the five-component mold v3 SolidWorks assembly"
                 camera-controls
                 camera-orbit="45deg 70deg auto"
                 auto-rotate
@@ -117,7 +116,6 @@
 
         <section class="case-section" aria-labelledby="fabrication-title">
           <div class="section-title">
-            <p class="section-number">02</p>
             <div>
               <h3 id="fabrication-title">Fabrication process</h3>
               <p>From sealed tooling to a resilient, demolded enclosure.</p>
@@ -125,22 +123,6 @@
           </div>
 
           <div class="process-grid">
-            <figure class="media-card">
-              <div class="process-media">
-                <video autoplay loop muted playsinline controls preload="metadata">
-                  <source
-                    src="/media/smart-dumbbell/silicone-pour.mp4"
-                    type="video/mp4"
-                  />
-                </video>
-              </div>
-              <figcaption>
-                <strong>Tooling &amp; pouring.</strong> Four-piece zip-tied
-                outer shell with a two-piece vented cap for gravity-fed Ecoflex
-                casting.
-              </figcaption>
-            </figure>
-
             <figure class="media-card">
               <div class="process-media">
                 <img
@@ -153,20 +135,6 @@
                 <strong>Cured cast &amp; sensor cavity.</strong> Four pour and
                 vent risers surround the recessed square pocket for the BLE
                 beacon.
-              </figcaption>
-            </figure>
-
-            <figure class="media-card">
-              <div class="process-media">
-                <img
-                  src="/media/smart-dumbbell/sleeve-demolded-cutout.webp"
-                  alt="Translucent silicone sleeve beside the red mold tooling"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption>
-                <strong>Demolded elastomer sleeve.</strong> The translucent
-                sleeve shown beside the male core and an outer shell segment.
               </figcaption>
             </figure>
           </div>
@@ -225,61 +193,62 @@
 
         <section class="case-section" aria-labelledby="engineering-title">
           <div class="section-title">
-            <p class="section-number">03</p>
             <div>
-              <h3 id="engineering-title">Engineering decisions</h3>
+              <h3 id="engineering-title">What mattered in practice</h3>
               <p>
-                Mechanical packaging and signal quality were designed as one
-                system.
+                The sleeve had to survive normal gym use without hiding the
+                motion signals I wanted to measure.
               </p>
             </div>
           </div>
 
           <div class="engineering-grid">
             <div class="notes-card">
-              <h4>Why silicone instead of rigid printing?</h4>
+              <h4>Why silicone worked</h4>
               <dl>
                 <div>
-                  <dt>Impact survival</dt>
+                  <dt>It could take a hit</dt>
                   <dd>
-                    Absorbs shock when cast-iron dumbbells are dropped onto gym
-                    floors.
+                    A rigid enclosure would be vulnerable every time the
+                    dumbbell was dropped. Silicone gave the beacon a layer of
+                    impact protection.
                   </dd>
                 </div>
                 <div>
-                  <dt>Stretch-fit tolerance</dt>
+                  <dt>It stayed on without hardware</dt>
                   <dd>
-                    Accommodates dimensional variance across standard dumbbells
-                    without fasteners.
+                    The sleeve stretched over the dumbbell head and held itself
+                    in place, so I did not need screws or permanent changes to
+                    the dumbbell.
                   </dd>
                 </div>
                 <div>
-                  <dt>RF transparency</dt>
+                  <dt>Bluetooth still worked</dt>
                   <dd>
-                    Protects the beacon from sweat and abrasion without
-                    attenuating its 2.4 GHz radio.
+                    The material protected the beacon from sweat and abrasion
+                    without blocking its 2.4 GHz signal.
                   </dd>
                 </div>
               </dl>
             </div>
 
             <div class="notes-card">
-              <h4>Key engineering learnings</h4>
+              <h4>What I learned while building it</h4>
               <ul class="learning-list">
                 <li>
-                  <strong>Mold sealing &amp; flashing:</strong> Multi-part FDM
-                  seams required clamping and taping to limit Ecoflex leakage
-                  and parting-line flash.
+                  The first challenge was simply keeping Ecoflex inside the
+                  mold. Clamping and taping the printed seams reduced leaks and
+                  made the parting lines much cleaner.
                 </li>
                 <li>
-                  <strong>Mechanical coupling:</strong> Silicone durometer
-                  balances impact damping against preserving acceleration peaks
-                  for rep detection.
+                  Softer silicone protected the sensor better, but too much
+                  damping rounded off the acceleration peaks used to detect
+                  repetitions.
                 </li>
                 <li>
-                  <strong>Power vs. sampling rate:</strong> A 10 Hz broadcast
-                  rate favored lightweight time-domain segmentation over
-                  high-rate models.
+                  At a 10 Hz broadcast rate, straightforward time-domain
+                  segmentation was a better fit than pretending I had
+                  high-rate motion data.
                 </li>
               </ul>
             </div>
