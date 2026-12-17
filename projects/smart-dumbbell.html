@@ -68,24 +68,26 @@
                 <button
                   type="button"
                   class="active"
-                  data-model="/media/smart-dumbbell/dumbbell-assembly.glb"
+                  data-model="/media/smart-dumbbell/sleeve-exact.glb"
+                  data-alt="Interactive 3D model of the exact silicone sleeve geometry"
                   aria-pressed="true"
                 >
-                  Assembly view
+                  Exact sleeve
                 </button>
                 <button
                   type="button"
-                  data-model="/media/smart-dumbbell/mold-exploded.glb"
+                  data-model="/media/smart-dumbbell/mold-components.glb"
+                  data-alt="Interactive 3D view of the exact outer shell, male core, and vented cap mold components"
                   aria-pressed="false"
                 >
-                  Exploded mold
+                  Mold components
                 </button>
               </div>
               <model-viewer
                 id="cad-viewer"
-                src="/media/smart-dumbbell/dumbbell-assembly.glb"
+                src="/media/smart-dumbbell/sleeve-exact.glb"
                 poster="/media/smart-dumbbell/sleeve-demolded.webp"
-                alt="Interactive 3D model of the dumbbell sensor sleeve assembly"
+                alt="Interactive 3D model of the exact silicone sleeve geometry"
                 camera-controls
                 auto-rotate
                 shadow-intensity="1"
@@ -352,10 +354,7 @@
       modelButtons.forEach((button) => {
         button.addEventListener("click", () => {
           viewer.src = button.dataset.model;
-          viewer.alt =
-            button.textContent.trim() === "Assembly view"
-              ? "Interactive 3D model of the dumbbell sensor sleeve assembly"
-              : "Interactive exploded 3D model of the seven-part casting mold";
+          viewer.alt = button.dataset.alt;
 
           modelButtons.forEach((item) => {
             const selected = item === button;
