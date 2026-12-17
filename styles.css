@@ -324,11 +324,6 @@ model-viewer {
   background: #fafafa;
 }
 
-.prototype-gallery .featured {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
 .prototype-gallery img {
   display: block;
   width: 100%;
@@ -337,10 +332,6 @@ model-viewer {
   background: #fff;
   box-sizing: border-box;
   object-fit: contain;
-}
-
-.prototype-gallery .featured img {
-  aspect-ratio: 4 / 3;
 }
 
 .prototype-gallery figcaption {
@@ -468,18 +459,12 @@ footer {
   }
 
   .hero-grid,
-  .engineering-grid,
-  .process-grid {
+  .engineering-grid {
     grid-template-columns: 1fr;
   }
 
   .prototype-gallery {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .prototype-gallery .featured {
-    grid-column: span 2;
-    grid-row: auto;
   }
 
   model-viewer {
