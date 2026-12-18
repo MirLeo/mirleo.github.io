@@ -9,6 +9,10 @@
     />
     <title>Saeed Mirazimi</title>
     <link rel="stylesheet" href="/styles.css" />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
   </head>
   <body>
     <header>
@@ -85,17 +89,19 @@
           <p class="details">
             CAD, Ecoflex silicone, BLE, 3-axis IMU, signal processing · 2020–2021
           </p>
-          <a
-            class="project-thumbnail"
-            href="/projects/smart-dumbbell.html"
-            aria-label="View the Smart Dumbbell Sensor Sleeve case study"
-          >
-            <img
-              src="/media/smart-dumbbell/mold-exploded-home.webp"
+          <div class="project-thumbnail">
+            <model-viewer
+              src="/media/smart-dumbbell/mold-components.glb"
               alt="Exploded view of the Smart Dumbbell sleeve casting mold"
+              camera-controls
+              camera-orbit="35deg 68deg 70%"
+              auto-rotate
+              shadow-intensity="1"
+              exposure="1"
               loading="lazy"
-            />
-          </a>
+              reveal="auto"
+            ></model-viewer>
+          </div>
           <p>
             <a href="/projects/smart-dumbbell.html">View project details</a>
           </p>
